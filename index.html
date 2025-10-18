@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MmkASBRedirect — Quick Token Scanner</title>
+  <style>
+    body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 60px 20px; }
+    h1 { font-size: 2.4em; color: #38bdf8; margin-bottom: 10px; }
+    p { max-width: 520px; margin: 0 auto 30px; line-height: 1.6; color: #cbd5e1; }
+    form { background: #1e293b; border-radius: 12px; padding: 20px; max-width: 420px; margin: 0 auto; box-shadow: 0 0 20px rgba(56, 189, 248, 0.15); }
+    input, select, button { width: 100%; padding: 12px; margin-top: 12px; border: none; border-radius: 8px; font-size: 1em; }
+    input, select { background: #0f172a; color: #f1f5f9; outline: none; }
+    button { background: #38bdf8; color: #0f172a; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    button:hover { background: #0ea5e9; }
+    .chains { margin-top: 35px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .chain { background: #1e293b; border-radius: 8px; padding: 12px 20px; font-weight: bold; }
+    footer { margin-top: 45px; font-size: 0.85em; color: #94a3b8; }
+    a { color: #38bdf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>⚙️ MmkASBRedirect</h1>
+  <p>
+    The no-API multi-chain scanner redirect engine powering
+    <strong>MmkAlphaScannerBot</strong> 🚀
+  </p>
+
+  <form id="scanForm">
+    <input type="text" id="ca" placeholder="Enter Contract Address (CA)" required />
+    <select id="scanner">
+      <option value="solsniffer">SolSniffer (Solana)</option>
+      <option value="rugcheck">RugCheck (Solana)</option>
+      <option value="honeypot">Honeypot (BSC/ETH/Base)</option>
+    </select>
+    <button type="submit">🔍 Scan Now</button>
+  </form>
+
+  <div class="chains">
+    <div class="chain">Solana 🪙</div>
+    <div class="chain">Base ⚡</div>
+    <div class="chain">BNB 🐉</div>
+  </div>
+
+  <footer>
+    Powered by Ms Membve • Hosted on <a href="https://vercel.com" target="_blank">Vercel</a> 🚀  
+    <br>
+    <a href="https://t.me/MmkAlphaScannerBot" target="_blank">🤖 Open @MmkAlphaScannerBot</a>
+  </footer>
+
+  <script>
+    document.getElementById("scanForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const ca = document.getElementById("ca").value.trim();
+      const scanner = document.getElementById("scanner").value;
+      if (!ca) return alert("Please enter a valid contract address.");
+      const redirectUrl = `/?scanner=${encodeURIComponent(scanner)}&ca=${encodeURIComponent(ca)}`;
+      window.open(redirectUrl, "_blank");
+    });
+  </script>
+</body>
+</html>
